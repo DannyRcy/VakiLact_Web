@@ -1,0 +1,149 @@
+<div
+  class="offcanvas offcanvas-end"
+  tabindex="-1"
+  id="cartSidebar">
+
+  <div class="offcanvas-header">
+
+    <h5 class="fw-bold">
+      🛒 Tu Carrito
+    </h5>
+
+    <button
+      type="button"
+      class="btn-close"
+      data-bs-dismiss="offcanvas">
+    </button>
+
+  </div>
+
+  <div class="offcanvas-body">
+
+    @if(cartService.cart().length === 0){
+
+      <div class="alert alert-info">
+
+        No hay productos agregados al carrito.
+
+      </div>
+
+    } @else {
+
+      @for(item of cartService.cart(); track item.product.id){
+
+        <div class="card mb-3 shadow-sm">
+
+          <div class="card-body">
+
+            <div class="d-flex">
+
+              <img
+                [src]="item.product.imagen"
+                [alt]="item.product.nombre"
+                class="cart-image me-3">
+
+              <div class="flex-grow-1">
+
+                <h6 class="fw-bold">
+
+                  {{ item.product.nombre }}
+
+                </h6>
+
+                <p class="mb-1">
+
+                  Precio:
+                  <strong>
+                    S/ {{ item.product.precio }}
+                  </strong>
+
+                </p>
+
+                <p class="mb-2 text-success fw-bold">
+
+                  Subtotal:
+                  S/ {{ item.product.precio * item.quantity }}
+
+                </p>
+
+                <div
+                  class="d-flex align-items-center gap-2">
+
+                  <button
+                    class="btn btn-outline-danger btn-sm"
+                    (click)="cartService.decreaseQuantity(item.product.id)">
+
+                    -
+
+                  </button>
+
+                  <span class="fw-bold">
+
+                    {{ item.quantity }}
+
+                  </span>
+
+                  <button
+                    class="btn btn-outline-success btn-sm"
+                    (click)="cartService.increaseQuantity(item.product.id)">
+
+                    +
+
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+      <hr>
+
+      <div class="mb-3">
+
+        <p class="text-muted mb-1">
+
+          {{ cartService.totalItems() }}
+          productos seleccionados
+
+        </p>
+
+        <h4 class="fw-bold">
+
+          Total:
+          S/ {{ cartService.totalPrice() }}
+
+        </h4>
+
+      </div>
+
+      <div class="d-grid gap-2">
+
+        <button
+          class="btn btn-danger"
+          (click)="cartService.clearCart()">
+
+          Vaciar carrito
+
+        </button>
+
+        <button
+          class="btn btn-success">
+
+          Finalizar compra
+
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>

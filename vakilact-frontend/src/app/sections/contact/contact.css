@@ -1,0 +1,51 @@
+.contact-section {
+  background: #f8f9fa;
+}
+
+.contact-title {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.divider {
+  width: 120px;
+  height: 3px;
+  background: #f29b57;
+  margin: 15px auto;
+}
+
+.contact-subtitle {
+  color: #f29b57;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.form-control {
+  border-radius: 0;
+  padding: 15px;
+}
+
+textarea {
+  resize: none;
+}
+
+.btn-warning {
+  background: #f29b57;
+  border: none;
+  color: white;
+  font-weight: 600;
+  border-radius: 30px;
+}
+
+.btn-warning:hover {
+  opacity: 0.9;
+}
+
+.contact-info h5 {
+  font-weight: 700;
+}
+
+.contact-info p {
+  margin-top: 10px;
+  color: #555;
+}

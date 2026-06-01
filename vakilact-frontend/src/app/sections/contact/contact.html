@@ -1,0 +1,180 @@
+<section id="contacto" class="contact-section py-5">
+
+  <div class="container">
+
+    <div class="text-center mb-5">
+
+      <h2 class="contact-title">
+        Enviar Mensaje
+      </h2>
+
+      <div class="divider"></div>
+
+      <p class="contact-subtitle">
+        Se enviará un email al negocio
+      </p>
+
+    </div>
+
+    <form
+      [formGroup]="contactForm"
+      (ngSubmit)="enviar()">
+
+      <div class="row">
+
+        <!-- MENSAJE -->
+
+        <div class="col-lg-6 mb-4">
+
+          <textarea
+            rows="10"
+            class="form-control"
+            placeholder="Cuéntanos sobre tu solicitud"
+            formControlName="mensaje">
+          </textarea>
+
+          @if (
+            contactForm.get('mensaje')?.invalid &&
+            contactForm.get('mensaje')?.touched
+          ) {
+            <small class="text-danger">
+              El mensaje debe tener al menos 10 caracteres.
+            </small>
+          }
+
+        </div>
+
+        <!-- DATOS -->
+
+        <div class="col-lg-6">
+
+          <input
+            type="text"
+            class="form-control mb-4"
+            placeholder="Tu nombre"
+            formControlName="nombre">
+
+          @if (
+            contactForm.get('nombre')?.invalid &&
+            contactForm.get('nombre')?.touched
+          ) {
+            <small class="text-danger d-block mb-3">
+              Ingresa un nombre válido.
+            </small>
+          }
+
+          <input
+            type="email"
+            class="form-control mb-4"
+            placeholder="Tu email"
+            formControlName="email">
+
+          @if (
+            contactForm.get('email')?.invalid &&
+            contactForm.get('email')?.touched
+          ) {
+            <small class="text-danger d-block mb-3">
+              Ingresa un correo válido.
+            </small>
+          }
+
+          <input
+            type="tel"
+            class="form-control"
+            placeholder="Número de teléfono"
+            formControlName="telefono"
+            maxlength="9"
+            inputmode="numeric">
+          
+          @if (
+            contactForm.get('telefono')?.invalid &&
+            contactForm.get('telefono')?.touched
+          ) {
+
+            <small class="text-danger d-block mt-2">
+
+              @if (contactForm.get('telefono')?.errors?.['required']) {
+                Debes ingresar un teléfono.
+              }
+
+              @if (contactForm.get('telefono')?.errors?.['pattern']) {
+                El teléfono debe tener 9 dígitos numéricos.
+              }
+
+            </small>
+            }
+        </div>
+
+      </div>
+
+      <div class="text-center mt-4">
+
+        <button
+          type="submit"
+          class="btn btn-warning btn-lg px-5"
+          [disabled]="contactForm.invalid">
+
+          Enviar Mensaje
+
+        </button>
+
+      </div>
+
+      @if (enviado()) {
+
+        <div class="alert alert-success mt-4 text-center">
+          Mensaje enviado correctamente.
+        </div>
+
+      }
+
+    </form>
+
+    <!-- CONTACTO ABAJO -->
+
+    <div class="contact-info mt-5">
+
+      <h3 class="text-center mb-5">
+        Contacto
+      </h3>
+
+      <div class="row text-center">
+
+        <div class="col-md-4 mb-4">
+
+          <h5>📍 Dirección</h5>
+
+          <p>
+            Carretera Central S/N,
+            Apata, Junín
+          </p>
+
+        </div>
+
+        <div class="col-md-4 mb-4">
+
+          <h5>📧 Email</h5>
+
+          <p>
+            contacto@vakilact.com
+          </p>
+
+        </div>
+
+        <div class="col-md-4 mb-4">
+
+          <h5>📞 Teléfono</h5>
+
+          <p>
+            914 968 475
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,61 @@
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+
+    <a class="navbar-brand fw-bold" href="#">
+      Vaki Lact
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+
+      <ul class="navbar-nav mx-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" href="#nosotros">Sobre Nosotros</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#facilidades">Facilidades</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#productos">Productos</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#ubicacion">Ubicación</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#contacto">Contacto</a>
+        </li>
+
+      </ul>
+
+      <button
+        class="btn btn-warning position-relative"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#cartSidebar">
+
+        🛒
+
+        <span
+          class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+
+          {{ cartService.totalItems() }}
+
+        </span>
+
+      </button>
+
+    </div>
+
+  </div>
+</nav>
